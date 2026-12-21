@@ -1120,6 +1120,10 @@ async function startServer() {
   });
 }
 
-startServer();
+// On Vercel the Express app is exported as a serverless function (api/index.ts).
+// Only start the HTTP listener for local development or a self-hosted Node server.
+if (!process.env.VERCEL) {
+  startServer();
+}
 
 export default app;
