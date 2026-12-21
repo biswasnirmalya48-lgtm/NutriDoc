@@ -1,9 +1,8 @@
 {
   "name": "NutriDoc",
-  "description": "Minimal, Apple-inspired Food Scanner and Medical Prescription & Lab Report Simplifier with plain language explanations.",
+  "description": "NutriDoc is a simple health helper app. Scan packaged food to get a clear score and better choices. Upload a medical report or prescription to read it in plain language. Sign in with Google or use guest mode. Live at https://nutridoc-nu.vercel.app",
   "requestFramePermissions": [
     "camera"
   ],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
-
