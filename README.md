@@ -14,7 +14,7 @@ NutriDoc does not replace a doctor. It only helps you understand health informat
 ## Live links
 
 - **Use the app:** https://nutridoc-nu.vercel.app
-- **Source code:** https://github.com/biswasnirmalya48-lgtm/nutridoc-working-one
+- **Source code:** https://github.com/biswasnirmalya48-lgtm/NutriDoc
 
 ---
 
