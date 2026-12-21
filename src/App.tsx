@@ -15,10 +15,17 @@ import { ReportScanner } from './components/ReportSimplifier/ReportScanner';
 import { ReportResultView } from './components/ReportSimplifier/ReportResultView';
 import { HistoryView } from './components/History/HistoryView';
 import { ProfileView } from './components/Profile/ProfileView';
-import { GoogleAuthModal } from './components/Auth/GoogleAuthModal';
-import { LoginPage } from './components/Auth/LoginPage';
 import { FpsMonitor } from './components/Common/FpsMonitor';
-import { auth, onAuthStateChanged, checkRedirectResult, logoutGoogle } from './firebase';
+import { LoginPage } from './components/Auth/LoginPage';
+import { GoogleAuthModal } from './components/Auth/GoogleAuthModal';
+import {
+  auth,
+  checkRedirectResult,
+  logoutGoogle,
+  onAuthStateChanged,
+  syncUserProfileToFirestore,
+  FirebaseUser,
+} from './firebase';
 import {
   FoodAnalysisResult,
   Language,
@@ -29,6 +36,17 @@ import {
   UserProfile,
 } from './types';
 import { evaluateFoodNutrition } from './utils/nutritionEngine';
+
+function mapFirebaseUser(fbUser: FirebaseUser): UserAccount {
+  return {
+    id: fbUser.uid,
+    name: fbUser.displayName || fbUser.email?.split('@')[0] || 'NutriDoc User',
+    email: fbUser.email || '',
+    avatar: fbUser.photoURL || undefined,
+    provider: 'google',
+    signedInAt: Date.now(),
+  };
+}
 
 const DEFAULT_PROFILE: UserProfile = {
   ageRange: '18–35',
@@ -43,6 +61,24 @@ const DEFAULT_PROFILE: UserProfile = {
 };
 
 export default function App() {
+  // 0. Google Auth & Guest State
+  const [currentUser, setCurrentUser] = useState<UserAccount | null>(() => {
+    try {
+      const saved = localStorage.getItem('nutridoc_user');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
+  const [isGuest, setIsGuest] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('nutridoc_guest') === 'true';
+    } catch {
+      return false;
+    }
+  });
+  const [showGoogleModal, setShowGoogleModal] = useState(false);
+
   // 1. Profile State
   const [profile, setProfile] = useState<UserProfile>(() => {
     try {
@@ -74,97 +110,7 @@ export default function App() {
   const [activeFoodResult, setActiveFoodResult] = useState<FoodAnalysisResult | null>(null);
   const [activeReportResult, setActiveReportResult] = useState<ReportAnalysisResult | null>(null);
 
-  // 4. Google User Account State
-  const [currentUser, setCurrentUser] = useState<UserAccount | null>(() => {
-    try {
-      const saved = localStorage.getItem('nutridoc_google_user');
-      return saved ? JSON.parse(saved) : null;
-    } catch {
-      return null;
-    }
-  });
-  const [isGuest, setIsGuest] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem('nutridoc_guest_entry') === 'true';
-    } catch {
-      return false;
-    }
-  });
-  const [showGoogleModal, setShowGoogleModal] = useState<boolean>(false);
-
-  // Sync with Firebase Google Auth on boot and handle redirect login
-  useEffect(() => {
-    checkRedirectResult()
-      .then((fbUser) => {
-        if (fbUser) {
-          const user: UserAccount = {
-            id: fbUser.uid,
-            name: fbUser.displayName || fbUser.email?.split('@')[0] || 'User',
-            email: fbUser.email || '',
-            avatar:
-              fbUser.photoURL ||
-              `https://api.dicebear.com/7.x/notionists/svg?seed=${encodeURIComponent(fbUser.email || 'user')}&backgroundColor=e5e7eb`,
-            provider: 'google',
-            signedInAt: Date.now(),
-          };
-          handleLoginSuccess(user);
-        }
-      })
-      .catch((err) => console.warn('Redirect check note:', err));
-
-    const unsubscribe = onAuthStateChanged(auth, (fbUser) => {
-      if (fbUser) {
-        const user: UserAccount = {
-          id: fbUser.uid,
-          name: fbUser.displayName || fbUser.email?.split('@')[0] || 'User',
-          email: fbUser.email || '',
-          avatar:
-            fbUser.photoURL ||
-            `https://api.dicebear.com/7.x/notionists/svg?seed=${encodeURIComponent(fbUser.email || 'user')}&backgroundColor=e5e7eb`,
-          provider: 'google',
-          signedInAt: Date.now(),
-        };
-        handleLoginSuccess(user);
-      }
-    });
-
-    return () => unsubscribe();
-  }, []);
-
-  const handleLoginSuccess = (user: UserAccount) => {
-    setCurrentUser(user);
-    try {
-      localStorage.setItem('nutridoc_google_user', JSON.stringify(user));
-      localStorage.removeItem('nutridoc_guest_entry');
-    } catch (e) {
-      console.warn('Failed to save google user', e);
-    }
-  };
-
-  const handleContinueAsGuest = () => {
-    setIsGuest(true);
-    try {
-      localStorage.setItem('nutridoc_guest_entry', 'true');
-    } catch (e) {}
-  };
-
-  const handleLogout = async () => {
-    try {
-      await logoutGoogle();
-    } catch (e) {
-      console.warn('Firebase signout note', e);
-    }
-    setCurrentUser(null);
-    setIsGuest(false);
-    try {
-      localStorage.removeItem('nutridoc_google_user');
-      localStorage.removeItem('nutridoc_guest_entry');
-    } catch (e) {
-      console.warn('Failed to remove google user', e);
-    }
-  };
-
-  // 5. Scan History (Real user scans only)
+  // 4. Scan History (Real user scans only)
   const [scanHistory, setScanHistory] = useState<ScanHistoryItem[]>(() => {
     try {
       const saved = localStorage.getItem('nutridoc_history');
@@ -192,6 +138,88 @@ export default function App() {
       console.warn('Error saving history', e);
     }
   }, [scanHistory]);
+
+  // Listen for Firebase Google Auth session & redirect fallback
+  useEffect(() => {
+    let active = true;
+
+    checkRedirectResult().then((redirectUser) => {
+      if (active && redirectUser) {
+        const mapped = mapFirebaseUser(redirectUser);
+        setCurrentUser(mapped);
+        setIsGuest(false);
+        try {
+          localStorage.setItem('nutridoc_user', JSON.stringify(mapped));
+          localStorage.removeItem('nutridoc_guest');
+        } catch {}
+        syncUserProfileToFirestore(redirectUser).catch((e) =>
+          console.warn('Failed to sync profile to Firestore:', e)
+        );
+      }
+    });
+
+    const unsubscribe = onAuthStateChanged(auth, (fbUser) => {
+      if (!active) return;
+      if (fbUser) {
+        const mapped = mapFirebaseUser(fbUser);
+        setCurrentUser(mapped);
+        setIsGuest(false);
+        try {
+          localStorage.setItem('nutridoc_user', JSON.stringify(mapped));
+          localStorage.removeItem('nutridoc_guest');
+        } catch {}
+        syncUserProfileToFirestore(fbUser).catch((e) =>
+          console.warn('Failed to sync profile to Firestore:', e)
+        );
+      } else {
+        setCurrentUser(null);
+        try {
+          localStorage.removeItem('nutridoc_user');
+        } catch {}
+      }
+    });
+
+    return () => {
+      active = false;
+      unsubscribe();
+    };
+  }, []);
+
+  const handleGoogleSuccess = (fbUser: FirebaseUser) => {
+    const mapped = mapFirebaseUser(fbUser);
+    setCurrentUser(mapped);
+    setIsGuest(false);
+    try {
+      localStorage.setItem('nutridoc_user', JSON.stringify(mapped));
+      localStorage.removeItem('nutridoc_guest');
+    } catch {}
+    syncUserProfileToFirestore(fbUser).catch((e) =>
+      console.warn('Failed to sync profile to Firestore:', e)
+    );
+  };
+
+  const handleContinueGuest = () => {
+    setIsGuest(true);
+    try {
+      localStorage.setItem('nutridoc_guest', 'true');
+    } catch {}
+  };
+
+  const handleLogout = async () => {
+    try {
+      await logoutGoogle();
+    } catch (e) {
+      console.warn('Sign out error:', e);
+    }
+    setCurrentUser(null);
+    setIsGuest(false);
+    setActiveTab('home');
+    setActiveView('main');
+    try {
+      localStorage.removeItem('nutridoc_user');
+      localStorage.removeItem('nutridoc_guest');
+    } catch {}
+  };
 
   const handleUpdateLanguage = (lang: Language) => {
     setProfile((prev) => ({ ...prev, language: lang }));
@@ -304,13 +332,17 @@ export default function App() {
     setActiveView('report_result');
   };
 
-  // If not logged in and not guest, render the dedicated Apple-style Google Login Page
   if (!currentUser && !isGuest) {
     return (
-      <LoginPage
-        onLoginSuccess={handleLoginSuccess}
-        onContinueAsGuest={handleContinueAsGuest}
-      />
+      <>
+        <LoginPage
+          language={profile.language}
+          onUpdateLanguage={handleUpdateLanguage}
+          onGoogleSuccess={handleGoogleSuccess}
+          onContinueGuest={handleContinueGuest}
+        />
+        <FpsMonitor />
+      </>
     );
   }
 
@@ -327,12 +359,12 @@ export default function App() {
       {/* Top Apple Minimal Header */}
       <Header
         profile={profile}
-        currentUser={currentUser}
         onUpdateLanguage={handleUpdateLanguage}
         onOpenProfile={() => {
           setActiveTab('profile');
           setActiveView('main');
         }}
+        currentUser={currentUser}
         onOpenGoogleAuth={() => setShowGoogleModal(true)}
       />
 
@@ -461,8 +493,8 @@ export default function App() {
               {activeTab === 'profile' && (
                 <ProfileView
                   profile={profile}
-                  currentUser={currentUser}
                   onUpdateProfile={(updated) => setProfile(updated)}
+                  currentUser={currentUser}
                   onOpenGoogleAuth={() => setShowGoogleModal(true)}
                   onLogout={handleLogout}
                 />
@@ -493,13 +525,12 @@ export default function App() {
         />
       )}
 
-      {/* Google Authentication Modal */}
+      {/* Google Auth Modal - Rendered at root viewport outside transform layers */}
       <GoogleAuthModal
-        currentUser={currentUser}
         isOpen={showGoogleModal}
         onClose={() => setShowGoogleModal(false)}
-        onLoginSuccess={handleLoginSuccess}
-        onLogout={handleLogout}
+        onSuccess={handleGoogleSuccess}
+        language={profile.language}
       />
 
       {/* 144Hz Dev-Only FPS & Frame-Budget Monitor Overlay */}
