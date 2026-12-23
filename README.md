@@ -172,3 +172,7 @@ vercel.json             API rewrites and single-page app routing
 - If you sign in with Google, your basic profile (name, email, photo URL) is saved to Firebase Firestore under your user ID.
 - Your scan data is sent to the server to create analysis results.
 - This app is for awareness and education. Always talk to a doctor or a qualified health worker for medical advice.
+
+## License
+
+MIT License. Copyright (c) 2026 Nirmalya Biswas. See [LICENSE](LICENSE) for the full text.
