@@ -217,12 +217,12 @@ export const ReportScanner: React.FC<ReportScannerProps> = ({
 
       {/* Mode Switcher Pill */}
       {activeTab !== 'camera' && (
-        <div className="p-1 liquid-glass-capsule rounded-full flex items-center gap-1">
+        <div className="p-1 bg-[#F4F2FA] border border-[#ECEAF4] rounded-full flex items-center gap-1">
           <button
             type="button"
             onClick={() => setActiveTab('upload')}
-            className={`flex-1 py-2 text-xs font-semibold rounded-full transition-all text-center cursor-pointer ${
-              activeTab === 'upload' ? 'bg-[#161616] text-white shadow-xs' : 'text-[#737373] hover:text-[#161616]'
+            className={`flex-1 py-2 text-xs font-bold rounded-full transition-all text-center cursor-pointer ${
+              activeTab === 'upload' ? 'bg-[#111118] text-white shadow-xs' : 'text-[#5D5C6E] hover:text-[#111118]'
             }`}
           >
             {isHindi ? 'फोटो अपलोड' : isBengali ? 'ছবি আপলোড' : 'Upload Image'}
@@ -230,15 +230,15 @@ export const ReportScanner: React.FC<ReportScannerProps> = ({
           <button
             type="button"
             onClick={startCamera}
-            className="flex-1 py-2 text-xs font-semibold rounded-full text-[#737373] hover:text-[#161616] transition-all text-center cursor-pointer"
+            className="flex-1 py-2 text-xs font-bold rounded-full text-[#5D5C6E] hover:text-[#111118] transition-all text-center cursor-pointer"
           >
             {isHindi ? 'कैमरा स्कैन' : isBengali ? 'ক্যামেরা স্ক্যান' : 'Camera'}
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('text')}
-            className={`flex-1 py-2 text-xs font-semibold rounded-full transition-all text-center cursor-pointer ${
-              activeTab === 'text' ? 'bg-[#161616] text-white shadow-xs' : 'text-[#737373] hover:text-[#161616]'
+            className={`flex-1 py-2 text-xs font-bold rounded-full transition-all text-center cursor-pointer ${
+              activeTab === 'text' ? 'bg-[#111118] text-white shadow-xs' : 'text-[#5D5C6E] hover:text-[#111118]'
             }`}
           >
             {isHindi ? 'टाइप करें' : isBengali ? 'টাইপ করুন' : 'Type / Paste'}
@@ -292,16 +292,16 @@ export const ReportScanner: React.FC<ReportScannerProps> = ({
       {/* VIEW: UPLOAD FILE */}
       {activeTab === 'upload' && (
         <div className="space-y-4">
-          <div className="bg-white rounded-[24px] p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] text-center space-y-6">
-            <div className="w-16 h-16 rounded-[22px] bg-[#F0EFEA] text-[#161616] mx-auto flex items-center justify-center">
-              <FileText className="w-8 h-8 stroke-[1.8]" />
+          <div className="bg-white rounded-[28px] p-7 border border-[#ECEAF4] shadow-[0_12px_32px_-16px_rgba(22,18,48,0.12)] text-center space-y-6">
+            <div className="w-16 h-16 rounded-[22px] bento-sky text-[#111118] mx-auto flex items-center justify-center">
+              <FileText className="w-8 h-8 stroke-[1.9]" />
             </div>
 
             <div className="space-y-1.5">
-              <h2 className="text-xl font-bold tracking-tight text-[#161616]">
+              <h2 className="text-[22px] font-extrabold tracking-[-0.03em] text-[#111118]">
                 {isHindi ? 'डॉक्टर का पर्चा या रिपोर्ट स्कैन करें' : isBengali ? 'প্রেসক্রিপশন বা রিপোর্ট স্ক্যান করুন' : 'Scan Doctor’s Prescription'}
               </h2>
-              <p className="text-xs text-[#737373] max-w-xs mx-auto leading-relaxed">
+              <p className="text-xs text-[#7C7B8E] max-w-xs mx-auto leading-relaxed">
                 {isHindi
                   ? 'AI आपके पर्चे को पढ़ेगा और सरल भाषा में बताएगा कि आपको क्या हुआ है और कौन सी दवा कब लेनी है।'
                   : isBengali
@@ -310,14 +310,14 @@ export const ReportScanner: React.FC<ReportScannerProps> = ({
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <button
                 type="button"
                 onClick={startCamera}
-                className="w-full flex items-center justify-center gap-3 p-4 rounded-2xl liquid-glass-control text-[#161616] liquid-ripple active:scale-[0.98] transition-all shadow-xs cursor-pointer"
+                className="w-full flex items-center justify-center gap-2.5 p-4 rounded-full bg-[#F6F5FA] hover:bg-[#ECEAF4] border border-[#ECEAF4] text-[#111118] active:scale-[0.98] transition-all cursor-pointer"
               >
-                <Camera className="w-5 h-5 stroke-[1.8] text-[#161616]" />
-                <span className="text-sm font-semibold">
+                <Camera className="w-5 h-5 stroke-[2] text-[#111118]" />
+                <span className="text-sm font-bold">
                   {isHindi ? 'कैमरा से स्कैन करें' : isBengali ? 'ক্যামেরা স্ক্যান' : 'Take Photo'}
                 </span>
               </button>
@@ -325,10 +325,10 @@ export const ReportScanner: React.FC<ReportScannerProps> = ({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="w-full flex items-center justify-center gap-3 p-4 rounded-2xl bg-[#161616] text-white liquid-ripple active:scale-[0.98] transition-all shadow-xs cursor-pointer"
+                className="w-full flex items-center justify-center gap-2.5 p-4 rounded-full bg-[#111118] hover:bg-[#1E1E29] text-white active:scale-[0.98] transition-all shadow-md cursor-pointer"
               >
-                <Upload className="w-5 h-5 stroke-[1.8] text-white" />
-                <span className="text-sm font-semibold">
+                <Upload className="w-5 h-5 stroke-[2] text-white" />
+                <span className="text-sm font-bold">
                   {isHindi ? 'गैलरी या PDF चुनें' : isBengali ? 'গ্যালারি বা PDF' : 'Upload Image / PDF'}
                 </span>
               </button>
@@ -390,16 +390,16 @@ export const ReportScanner: React.FC<ReportScannerProps> = ({
       {/* Made With ❤️ by Nirmalya ! with animated pumping heart */}
       <MadeByFooter className="pt-2 pb-6" />
 
-      {/* Processing Calm Morphing Liquid Dot Animation Screen */}
+      {/* Processing Morphing Liquid Dot Animation Screen */}
       {isProcessing && (
-        <div className="fixed inset-0 z-50 bg-[#FBFBFA]/90 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center space-y-4 animate-fade-in">
+        <div className="fixed inset-0 z-50 bg-white/92 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center space-y-4">
           <div className="flex items-center gap-2 justify-center py-2">
-            <div className="w-3.5 h-3.5 rounded-full bg-emerald-500 animate-liquid-dot-1 shadow-[0_0_12px_rgba(16,185,129,0.5)]" />
-            <div className="w-3.5 h-3.5 rounded-full bg-emerald-500 animate-liquid-dot-2 shadow-[0_0_12px_rgba(16,185,129,0.5)]" />
-            <div className="w-3.5 h-3.5 rounded-full bg-emerald-500 animate-liquid-dot-3 shadow-[0_0_12px_rgba(16,185,129,0.5)]" />
+            <div className="w-3.5 h-3.5 rounded-full bg-[#B4A2F8] animate-liquid-dot-1" />
+            <div className="w-3.5 h-3.5 rounded-full bg-[#FBC25B] animate-liquid-dot-2" />
+            <div className="w-3.5 h-3.5 rounded-full bg-[#B3D4FC] animate-liquid-dot-3" />
           </div>
           <div className="space-y-1">
-            <h4 className="text-base font-semibold text-[#161616] tracking-tight">{loadingText}</h4>
+            <h4 className="text-base font-extrabold text-[#111118] tracking-tight">{loadingText}</h4>
             <p className="text-xs text-[#737373] max-w-xs">
               {isHindi
                 ? 'AI प्रिस्क्रिप्शन की हर दवा, खुराक और बीमारी को आसान पॉइंट्स में तैयार कर रहा है…'

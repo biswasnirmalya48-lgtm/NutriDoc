@@ -347,29 +347,22 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF7EE] text-[#1A1A18] flex flex-col font-sans antialiased selection:bg-amber-100 relative overflow-x-hidden">
-      {/* Dynamic Natural Sunlight & Herbal Mesh Orbs for Healthy Sun-Kissed Refraction */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
-        <div className="w-88 h-88 rounded-full bg-amber-300/20 blur-[100px] absolute -top-16 -left-16 animate-liquid-orb-1" />
-        <div className="w-96 h-96 rounded-full bg-yellow-400/18 blur-[110px] absolute top-1/4 -right-20 animate-liquid-orb-2" />
-        <div className="w-88 h-88 rounded-full bg-emerald-500/12 blur-[95px] absolute -bottom-20 left-1/5 animate-liquid-orb-3" />
-        <div className="w-72 h-72 rounded-full bg-orange-300/14 blur-[85px] absolute bottom-1/3 right-8 animate-liquid-orb-1" />
-      </div>
+    <div className="min-h-screen sm:py-5 flex justify-center font-sans antialiased text-[#111118] selection:bg-[#DCD2FA] relative overflow-x-clip">
+      <div className="w-full max-w-md min-h-screen sm:min-h-[calc(100vh-2.5rem)] sm:rounded-[40px] studio-shell flex flex-col relative overflow-x-clip">
+        {/* Top Studio Minimal Header */}
+        <Header
+          profile={profile}
+          onUpdateLanguage={handleUpdateLanguage}
+          onOpenProfile={() => {
+            setActiveTab('profile');
+            setActiveView('main');
+          }}
+          currentUser={currentUser}
+          onOpenGoogleAuth={() => setShowGoogleModal(true)}
+        />
 
-      {/* Top Apple Minimal Header */}
-      <Header
-        profile={profile}
-        onUpdateLanguage={handleUpdateLanguage}
-        onOpenProfile={() => {
-          setActiveTab('profile');
-          setActiveView('main');
-        }}
-        currentUser={currentUser}
-        onOpenGoogleAuth={() => setShowGoogleModal(true)}
-      />
-
-      {/* Main Responsive Viewport Area */}
-      <main className="flex-1 w-full max-w-md mx-auto px-4 pt-3 pb-24 relative z-10">
+        {/* Main Responsive Viewport Area */}
+        <main className="flex-1 w-full px-4 pt-1 pb-24 relative z-10">
         <AnimatePresence mode="wait">
           {/* VIEW 2: Nutrition Confirmation & Edit Screen */}
           {activeView === 'food_confirm' && stagedFoodData && (
@@ -502,7 +495,8 @@ export default function App() {
             </motion.div>
           )}
         </AnimatePresence>
-      </main>
+        </main>
+      </div>
 
       {/* VIEW 1: Live Food Camera Scanner - Rendered direct at root viewport for instant hardware camera access */}
       {activeView === 'food_camera' && (

@@ -103,13 +103,13 @@ export const NutritionEditModal: React.FC<NutritionEditModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-md overflow-y-auto flex flex-col justify-end sm:justify-center p-0 sm:p-4 animate-fade-in">
-      <div className="w-full max-w-md mx-auto bg-[#FBFBFA] rounded-t-[32px] sm:rounded-[28px] overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.18)] border border-black/[0.08] flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-50 bg-[#111118]/45 backdrop-blur-md overflow-y-auto flex flex-col justify-end sm:justify-center p-0 sm:p-4">
+      <div className="w-full max-w-md mx-auto bg-white rounded-t-[36px] sm:rounded-[32px] overflow-hidden shadow-[0_24px_60px_-16px_rgba(17,17,24,0.3)] border border-[#ECEAF4] flex flex-col max-h-[92vh]">
         {/* Top Header */}
-        <div className="sticky top-0 z-30 bg-[#FBFBFA]/90 backdrop-blur-md border-b border-black/[0.06] px-4 h-14 flex items-center justify-between shrink-0">
+        <div className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#ECEAF4] px-4 h-14 flex items-center justify-between shrink-0">
           <button
             onClick={onCancel}
-            className="w-9 h-9 rounded-full liquid-glass-capsule flex items-center justify-center text-[#161616] liquid-ripple active:scale-95 transition-all"
+            className="w-9 h-9 rounded-full bg-[#F6F5FA] hover:bg-[#ECEAF4] flex items-center justify-center text-[#111118] active:scale-95 transition-all cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
@@ -369,10 +369,10 @@ export const NutritionEditModal: React.FC<NutritionEditModalProps> = ({
       </div>
 
         {/* Sticky Bottom Action */}
-        <div className="sticky bottom-0 z-30 bg-[#FBFBFA]/95 backdrop-blur-md border-t border-black/[0.06] p-4 shrink-0 space-y-2">
+        <div className="sticky bottom-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#ECEAF4] p-4 shrink-0 space-y-2">
           <button
             onClick={handleSubmit}
-            className="w-full py-3.5 rounded-full bg-[#161616] text-white text-sm font-semibold shadow-md active:scale-[0.985] transition-all flex items-center justify-center gap-2 liquid-ripple"
+            className="w-full py-3.5 rounded-full bg-[#111118] hover:bg-[#1E1E29] text-white text-sm font-bold shadow-md active:scale-[0.985] transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <span>{isHindi ? 'स्वास्थ्य विश्लेषण शुरू करें' : isBengali ? 'স্বাস্থ্য বিশ্লেষণ শুরু করুন' : 'Confirm & Analyze Health'}</span>
             <Check className="w-4 h-4" />

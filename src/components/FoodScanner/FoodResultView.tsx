@@ -168,37 +168,37 @@ export const FoodResultView: React.FC<FoodResultViewProps> = ({
 
   return (
     <div className="space-y-6 pb-24">
-      {/* Top Floating Glass Navigation */}
+      {/* Top Studio Navigation */}
       <div className="flex items-center justify-between pt-1">
         <button
           onClick={() => {
             soundHaptics.playTap();
             onBack();
           }}
-          className="flex items-center gap-1.5 text-xs font-medium text-[#1A1A18] hover:text-black py-1.5 px-3 rounded-full liquid-glass-capsule border border-amber-200/60 liquid-ripple active:scale-[0.98] transition-all cursor-pointer"
+          className="flex items-center gap-1.5 text-xs font-bold text-[#111118] py-2 px-3.5 rounded-full bg-[#F6F5FA] hover:bg-[#ECEAF4] border border-[#ECEAF4] active:scale-[0.97] transition-all cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>{isHindi ? 'वापस' : isBengali ? 'পেছনে' : 'Home'}</span>
         </button>
 
         <div className="flex items-center gap-2">
-          {/* Calm Audio Speak Action */}
+          {/* Audio Speak Action */}
           <button
             onClick={() => {
               soundHaptics.playTap();
               handleToggleSpeak();
             }}
-            className={`flex items-center gap-1.5 text-xs font-medium py-1.5 px-3 rounded-full liquid-glass-capsule border border-amber-200/60 liquid-ripple active:scale-[0.98] transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 text-xs font-bold py-2 px-3.5 rounded-full border active:scale-[0.97] transition-all cursor-pointer ${
               isSpeaking
-                ? 'bg-amber-100/90 text-amber-900 border-amber-300'
-                : 'text-[#1A1A18]'
+                ? 'bg-[#B4A2F8] text-[#111118] border-[#9F8BF3]'
+                : 'bg-[#F6F5FA] hover:bg-[#ECEAF4] text-[#111118] border-[#ECEAF4]'
             }`}
             title="Read summary"
           >
             {isSpeaking ? (
-              <VolumeX className="w-3.5 h-3.5 text-amber-700" />
+              <VolumeX className="w-3.5 h-3.5" />
             ) : (
-              <Volume2 className="w-3.5 h-3.5 text-[#78716C]" />
+              <Volume2 className="w-3.5 h-3.5 text-[#5D5C6E]" />
             )}
             <span>{isSpeaking ? 'Stop' : isHindi ? 'सुनें' : 'Listen'}</span>
           </button>
@@ -208,15 +208,15 @@ export const FoodResultView: React.FC<FoodResultViewProps> = ({
               soundHaptics.playTap();
               onScanAnother();
             }}
-            className="text-xs font-medium text-[#1A1A18] py-1.5 px-3 rounded-full bg-amber-100/70 hover:bg-amber-100 border border-amber-200/70 liquid-ripple active:scale-[0.98] transition-all cursor-pointer shadow-2xs"
+            className="text-xs font-bold text-[#111118] py-2 px-3.5 rounded-full bg-[#FBC25B] hover:bg-[#F7B644] active:scale-[0.97] transition-all cursor-pointer shadow-xs"
           >
             {isHindi ? 'नया स्कैन' : isBengali ? 'নতুন স্ক্যান' : 'Scan Another'}
           </button>
         </div>
       </div>
 
-      {/* Main Scanned Product Container (Apple Liquid Glass Card) */}
-      <div className="liquid-glass-card rounded-[24px] p-5.5 space-y-5 shadow-[0_12px_36px_-4px_rgba(0,0,0,0.05)]">
+      {/* Main Scanned Product Container */}
+      <div className="bg-white rounded-[28px] p-5 space-y-5 border border-[#ECEAF4] shadow-[0_14px_34px_-16px_rgba(22,18,48,0.12)]">
         {/* Scanned Product Image is the Visual Hero with shared layoutId */}
         <motion.div
           layoutId={`food-hero-img-${result.id || result.productName}`}
@@ -494,23 +494,23 @@ export const FoodResultView: React.FC<FoodResultViewProps> = ({
             </p>
           </div>
 
-          {/* Liquid Sliding Tab Control */}
-          <div className="relative flex p-0.5 liquid-glass-capsule border border-amber-200/60 rounded-full">
+          {/* Sliding Tab Control */}
+          <div className="relative flex p-1 bg-[#F4F2FA] border border-[#ECEAF4] rounded-full">
             <button
               onClick={() => {
                 soundHaptics.playPop();
                 setActiveTab('brand');
               }}
-              className="relative px-3 py-1 text-xs rounded-full transition-colors duration-200 z-10 active:scale-95 cursor-pointer font-medium"
+              className="relative px-3.5 py-1.5 text-xs rounded-full transition-colors duration-200 z-10 active:scale-95 cursor-pointer font-bold"
             >
               {activeTab === 'brand' && (
                 <motion.div
                   layoutId="activeAltTabPill"
-                  className="absolute inset-0 bg-[#1A1A18] rounded-full shadow-xs -z-10 border border-amber-400/30"
+                  className="absolute inset-0 bg-[#111118] rounded-full -z-10"
                   transition={{ type: 'spring', stiffness: 500, damping: 35 }}
                 />
               )}
-              <span className={activeTab === 'brand' ? 'text-white font-semibold' : 'text-[#78716C]'}>
+              <span className={activeTab === 'brand' ? 'text-white' : 'text-[#5D5C6E]'}>
                 {isHindi ? 'ब्रांड्स' : isBengali ? 'ব্র্যান্ড' : 'Brands'}
               </span>
             </button>
@@ -519,16 +519,16 @@ export const FoodResultView: React.FC<FoodResultViewProps> = ({
                 soundHaptics.playPop();
                 setActiveTab('fresh');
               }}
-              className="relative px-3 py-1 text-xs rounded-full transition-colors duration-200 z-10 active:scale-95 cursor-pointer font-medium"
+              className="relative px-3.5 py-1.5 text-xs rounded-full transition-colors duration-200 z-10 active:scale-95 cursor-pointer font-bold"
             >
               {activeTab === 'fresh' && (
                 <motion.div
                   layoutId="activeAltTabPill"
-                  className="absolute inset-0 bg-[#1A1A18] rounded-full shadow-xs -z-10 border border-amber-400/30"
+                  className="absolute inset-0 bg-[#111118] rounded-full -z-10"
                   transition={{ type: 'spring', stiffness: 500, damping: 35 }}
                 />
               )}
-              <span className={activeTab === 'fresh' ? 'text-white font-semibold' : 'text-[#78716C]'}>
+              <span className={activeTab === 'fresh' ? 'text-white' : 'text-[#5D5C6E]'}>
                 {isHindi ? 'प्राकृतिक' : isBengali ? 'প্রাকৃতিক' : 'Whole food'}
               </span>
             </button>

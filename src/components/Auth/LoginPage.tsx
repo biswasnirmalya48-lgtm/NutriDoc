@@ -4,6 +4,7 @@ import { ScanLine, FileText, ShieldCheck, ArrowRight, Loader2, AlertCircle } fro
 import { signInWithGoogle, FirebaseUser } from '../../firebase';
 import { Language } from '../../types';
 import { MadeByFooter } from '../Common/MadeByFooter';
+import { HeroSculptArt } from '../Common/SculptArt';
 import { soundHaptics } from '../../utils/soundHaptics';
 
 interface LoginPageProps {
@@ -101,121 +102,123 @@ export const LoginPage: React.FC<LoginPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF7EE] text-[#1A1A18] flex flex-col justify-between relative overflow-x-hidden px-4 py-6 font-sans antialiased">
-      {/* Warm Botanical Background Orbs */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
-        <div className="w-88 h-88 rounded-full bg-amber-300/22 blur-[100px] absolute -top-16 -left-16 animate-liquid-orb-1" />
-        <div className="w-96 h-96 rounded-full bg-yellow-400/18 blur-[110px] absolute top-1/4 -right-20 animate-liquid-orb-2" />
-        <div className="w-88 h-88 rounded-full bg-emerald-500/14 blur-[95px] absolute -bottom-20 left-1/5 animate-liquid-orb-3" />
-      </div>
-
-      {/* Top Language Pill */}
-      <div className="relative z-10 w-full max-w-md mx-auto flex justify-end">
-        <div className="flex items-center bg-amber-100/50 p-0.5 rounded-full border border-amber-200/60 backdrop-blur-md">
-          {languages.map((l) => {
-            const isSelected = language === l.code;
-            return (
-              <button
-                key={l.code}
-                onClick={() => {
-                  soundHaptics.playTap();
-                  onUpdateLanguage(l.code);
-                }}
-                className={`px-2.5 py-1 text-[11px] font-medium rounded-full transition-colors cursor-pointer ${
-                  isSelected
-                    ? 'bg-white text-[#1A1A18] font-semibold shadow-xs border border-amber-200/50'
-                    : 'text-[#78716C] hover:text-[#1A1A18]'
-                }`}
-              >
-                {l.label}
-              </button>
-            );
-          })}
+    <div className="min-h-screen sm:py-5 flex justify-center font-sans antialiased text-[#111118]">
+      <div className="w-full max-w-md min-h-screen sm:min-h-[calc(100vh-2.5rem)] sm:rounded-[40px] studio-shell flex flex-col justify-between px-5 py-6 relative overflow-hidden">
+        {/* Top Language Switcher */}
+        <div className="relative z-10 flex items-center justify-between">
+          <span className="text-[15px] font-extrabold tracking-[-0.03em] text-[#111118]">
+            NutriDoc
+          </span>
+          <div className="flex items-center bg-[#F4F2FA] p-1 rounded-full border border-[#ECEAF4]">
+            {languages.map((l) => {
+              const isSelected = language === l.code;
+              return (
+                <button
+                  key={l.code}
+                  onClick={() => {
+                    soundHaptics.playTap();
+                    onUpdateLanguage(l.code);
+                  }}
+                  className={`px-2.5 py-1 text-[11px] font-bold rounded-full transition-colors cursor-pointer ${
+                    isSelected ? 'bg-[#111118] text-white' : 'text-[#5D5C6E] hover:text-[#111118]'
+                  }`}
+                >
+                  {l.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
 
-      {/* Center Welcome Card */}
-      <main className="relative z-10 w-full max-w-md mx-auto my-auto py-8">
-        <motion.div
-          initial={{ opacity: 0, y: 14, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
+        {/* Center Hero */}
+        <motion.main
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-          className="liquid-glass-card rounded-[32px] p-6 sm:p-7 border border-[#F3E8C8] shadow-sm space-y-6"
+          className="relative z-10 my-auto py-6 space-y-5"
         >
-          {/* Brand */}
-          <div className="flex flex-col items-center text-center space-y-3">
-            <div className="w-16 h-16 rounded-[22px] bg-gradient-to-br from-amber-300 via-amber-200 to-emerald-200 flex items-center justify-center shadow-sm border border-white">
-              <span className="text-3xl">🌱</span>
-            </div>
-            <div className="space-y-1">
-              <div className="flex items-center justify-center gap-1.5">
-                <h1 className="text-2xl font-bold tracking-tight text-[#1A1A18]">
-                  NutriDoc
-                </h1>
-                <span className="text-[10px] font-semibold text-amber-700 bg-amber-100/80 px-2 py-0.5 rounded-full border border-amber-300/60 leading-none">
-                  Pure
-                </span>
-              </div>
-              <p className="text-xs text-[#78716C] max-w-[280px] leading-relaxed">
+          {/* Lavender 4K Sculpture Hero Card */}
+          <div className="bento-lavender rounded-[32px] p-6 relative overflow-hidden min-h-[210px] flex flex-col justify-between">
+            <div className="space-y-1.5 relative z-10 max-w-[62%]">
+              <h1 className="text-[32px] font-extrabold tracking-[-0.04em] leading-[1.04] text-[#111118]">
+                {isHindi ? (
+                  <>
+                    स्मार्ट<br />स्वास्थ्य<br />स्कैन
+                  </>
+                ) : isBengali ? (
+                  <>
+                    স্মার্ট<br />স্বাস্থ্য<br />স্ক্যান
+                  </>
+                ) : (
+                  <>
+                    Daily<br />health,<br />clearer.
+                  </>
+                )}
+              </h1>
+              <p className="text-[12px] font-medium text-[#1D163A]/85 leading-snug pt-1">
                 {isHindi
-                  ? 'पैकेट वाले खाने और मेडिकल रिपोर्ट को सेकंडों में सरल भाषा में समझें।'
+                  ? 'पैकेट वाले खाने और मेडिकल रिपोर्ट को सरल भाषा में समझें।'
                   : isBengali
-                  ? 'প্যাকেটজাত খাবার ও মেডিকেল রিপোর্ট কয়েক সেকেন্ডে সহজ ভাষায় বুঝুন।'
-                  : 'Scan packaged foods and simplify medical reports into calm, everyday guidance.'}
+                  ? 'প্যাকেটজাত খাবার ও রিপোর্ট সহজ ভাষায় বুঝুন।'
+                  : 'Scan foods and simplify lab reports in seconds.'}
               </p>
+            </div>
+
+            <div className="absolute -right-2 -bottom-2 w-[170px] animate-sculpt-float pointer-events-none">
+              <HeroSculptArt className="w-full h-auto drop-shadow-[0_14px_20px_rgba(49,32,120,0.22)]" />
             </div>
           </div>
 
-          {/* Two concise highlights */}
-          <div className="grid grid-cols-2 gap-2.5">
-            <div className="p-3 rounded-2xl liquid-glass-capsule border border-amber-200/50 space-y-1">
-              <ScanLine className="w-4 h-4 text-emerald-600" />
-              <p className="text-xs font-semibold text-[#1A1A18]">
+          {/* Mini Marigold + Sky Highlights */}
+          <div className="grid grid-cols-2 gap-3">
+            <div className="bento-amber rounded-[24px] p-4 space-y-1.5">
+              <div className="w-8 h-8 rounded-full bg-white/70 text-[#111118] flex items-center justify-center">
+                <ScanLine className="w-4 h-4 stroke-[2.2]" />
+              </div>
+              <p className="text-[14px] font-extrabold text-[#111118]">
                 {isHindi ? 'फूड स्कैन' : isBengali ? 'ফুড স্ক্যান' : 'Food Scan'}
               </p>
-              <p className="text-[10px] text-[#78716C] leading-snug">
-                {isHindi ? 'तुरंत स्वास्थ्य स्कोर' : isBengali ? 'তাৎক্ষণিক স্বাস্থ্য স্কোর' : 'Instant label scores'}
+              <p className="text-[11px] font-medium text-[#3B2A07]/80">
+                {isHindi ? 'तुरंत स्वास्थ्य स्कोर' : isBengali ? 'স্বাস্থ্য স্কোর' : 'Instant label scores'}
               </p>
             </div>
-            <div className="p-3 rounded-2xl liquid-glass-capsule border border-amber-200/50 space-y-1">
-              <FileText className="w-4 h-4 text-amber-700" />
-              <p className="text-xs font-semibold text-[#1A1A18]">
-                {isHindi ? 'रिपोर्ट सार' : isBengali ? 'রিপোর্ট সার' : 'Lab Reports'}
+            <div className="bento-sky rounded-[24px] p-4 space-y-1.5">
+              <div className="w-8 h-8 rounded-full bg-white/75 text-[#111118] flex items-center justify-center">
+                <FileText className="w-4 h-4 stroke-[2.2]" />
+              </div>
+              <p className="text-[14px] font-extrabold text-[#111118]">
+                {isHindi ? 'रिपोर्ट सार' : isBengali ? 'রিপোর্ট সার' : 'Report Scan'}
               </p>
-              <p className="text-[10px] text-[#78716C] leading-snug">
-                {isHindi ? 'सरल हिंदी व बांग्ला में' : isBengali ? 'সহজ বাংলা ও ইংরেজিতে' : 'Plain-language notes'}
+              <p className="text-[11px] font-medium text-[#163052]/80">
+                {isHindi ? 'सरल हिंदी व बांग्ला' : isBengali ? 'সহজ বাংলা' : 'Plain-language Rx'}
               </p>
             </div>
           </div>
 
           {error && (
-            <div className="flex items-start gap-2 p-3 rounded-2xl bg-rose-50/90 border border-rose-200 text-rose-800 text-[11px] leading-relaxed">
+            <div className="flex items-start gap-2 p-3.5 rounded-[20px] bg-rose-50 border border-rose-200 text-rose-800 text-[11.5px] leading-relaxed">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
               <span>{error}</span>
             </div>
           )}
 
           {/* Actions */}
-          <div className="space-y-2.5">
+          <div className="space-y-2.5 pt-1">
             <button
               onClick={handleGoogleSignIn}
               disabled={loading}
-              className="w-full h-12 rounded-2xl bg-[#1A1A18] hover:bg-[#2B2B27] text-white font-semibold text-sm flex items-center justify-center gap-2.5 shadow-md transition-transform active:scale-[0.98] disabled:opacity-70 cursor-pointer"
+              className="w-full h-13 rounded-full bg-[#111118] hover:bg-[#1F1F2A] text-white font-bold text-[14px] flex items-center justify-center gap-2.5 shadow-[0_14px_28px_-10px_rgba(17,17,24,0.4)] transition-transform active:scale-[0.98] disabled:opacity-70 cursor-pointer"
             >
               {loading ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin text-amber-300" />
+                  <Loader2 className="w-4 h-4 animate-spin text-[#B4A2F8]" />
                   <span>
-                    {isHindi
-                      ? 'कनेक्ट हो रहा है...'
-                      : isBengali
-                      ? 'সংযোগ হচ্ছে...'
-                      : 'Signing in...'}
+                    {isHindi ? 'कनेक्ट हो रहा है...' : isBengali ? 'সংযোগ হচ্ছে...' : 'Signing in...'}
                   </span>
                 </>
               ) : (
                 <>
-                  <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center">
+                  <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center">
                     <GoogleIcon />
                   </span>
                   <span>
@@ -235,7 +238,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                 onContinueGuest();
               }}
               disabled={loading}
-              className="w-full h-11 rounded-2xl liquid-glass-capsule border border-amber-200/70 text-[#44403C] hover:text-[#1A1A18] font-semibold text-xs flex items-center justify-center gap-1.5 transition-transform active:scale-[0.98] disabled:opacity-50 cursor-pointer"
+              className="w-full h-12 rounded-full bg-[#F6F5FA] hover:bg-[#ECEAF4] border border-[#E7E4F3] text-[#111118] font-bold text-[13px] flex items-center justify-center gap-1.5 transition-transform active:scale-[0.98] disabled:opacity-50 cursor-pointer"
             >
               <span>
                 {isHindi
@@ -248,8 +251,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             </button>
           </div>
 
-          <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#78716C] pt-1">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+          <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#7C7B8E]">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#5B44C4] shrink-0" />
             <span>
               {isHindi
                 ? 'सुरक्षित Google साइन-इन · कोई पासवर्ड नहीं'
@@ -258,12 +261,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                 : 'Secure Google Sign-In · No passwords stored'}
             </span>
           </div>
-        </motion.div>
-      </main>
+        </motion.main>
 
-      {/* Footer */}
-      <div className="relative z-10 w-full max-w-md mx-auto pb-2">
-        <MadeByFooter />
+        {/* Footer */}
+        <div className="relative z-10 pb-1">
+          <MadeByFooter />
+        </div>
       </div>
     </div>
   );

@@ -81,7 +81,7 @@ export const ReportResultView: React.FC<ReportResultViewProps> = ({
 
   return (
     <div className="space-y-6 pb-24 animate-fade-in font-sans">
-      {/* Top Floating Navigation */}
+      {/* Top Studio Navigation */}
       <div className="flex items-center justify-between pt-1">
         <button
           type="button"
@@ -89,7 +89,7 @@ export const ReportResultView: React.FC<ReportResultViewProps> = ({
             soundHaptics.playTap();
             onBack();
           }}
-          className="flex items-center gap-1.5 text-xs font-medium text-[#1A1A18] hover:text-black py-1.5 px-3 rounded-full liquid-glass-capsule border border-amber-200/60 liquid-ripple active:scale-[0.98] transition-all cursor-pointer"
+          className="flex items-center gap-1.5 text-xs font-bold text-[#111118] py-2 px-3.5 rounded-full bg-[#F6F5FA] hover:bg-[#ECEAF4] border border-[#ECEAF4] active:scale-[0.97] transition-all cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>{isHindi ? 'होम' : isBengali ? 'হোম' : 'Home'}</span>
@@ -103,17 +103,17 @@ export const ReportResultView: React.FC<ReportResultViewProps> = ({
               soundHaptics.playTap();
               handleToggleSpeak();
             }}
-            className={`flex items-center gap-1.5 text-xs font-medium py-1.5 px-3 rounded-full liquid-glass-capsule border border-amber-200/60 liquid-ripple active:scale-[0.98] transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 text-xs font-bold py-2 px-3.5 rounded-full border active:scale-[0.97] transition-all cursor-pointer ${
               isSpeaking
-                ? 'bg-amber-100/90 text-amber-900 border-amber-300'
-                : 'text-[#1A1A18]'
+                ? 'bg-[#B4A2F8] text-[#111118] border-[#9F8BF3]'
+                : 'bg-[#F6F5FA] hover:bg-[#ECEAF4] text-[#111118] border-[#ECEAF4]'
             }`}
             title="Listen to summary"
           >
             {isSpeaking ? (
-              <VolumeX className="w-3.5 h-3.5 text-amber-700 animate-pulse" />
+              <VolumeX className="w-3.5 h-3.5" />
             ) : (
-              <Volume2 className="w-3.5 h-3.5 text-[#78716C]" />
+              <Volume2 className="w-3.5 h-3.5 text-[#5D5C6E]" />
             )}
             <span>{isSpeaking ? 'Stop' : isHindi ? 'सुनें' : isBengali ? 'শুনুন' : 'Listen'}</span>
           </button>
@@ -124,7 +124,7 @@ export const ReportResultView: React.FC<ReportResultViewProps> = ({
               soundHaptics.playTap();
               onScanAnother();
             }}
-            className="text-xs font-medium text-[#1A1A18] py-1.5 px-3.5 rounded-full bg-amber-100/70 hover:bg-amber-100 border border-amber-200/70 liquid-ripple active:scale-[0.98] transition-all cursor-pointer shadow-2xs"
+            className="text-xs font-bold text-[#111118] py-2 px-3.5 rounded-full bg-[#B3D4FC] hover:bg-[#9CC7FA] active:scale-[0.97] transition-all cursor-pointer shadow-xs"
           >
             {isHindi ? 'नया स्कैन' : isBengali ? 'নতুন স্ক্যান' : 'Scan Another'}
           </button>
@@ -132,10 +132,10 @@ export const ReportResultView: React.FC<ReportResultViewProps> = ({
       </div>
 
       {/* Main Prescription Summary Card */}
-      <div className="liquid-glass-card liquid-glass-sheen rounded-[24px] p-5.5 space-y-4 shadow-[0_12px_36px_-4px_rgba(217,148,38,0.06)] border border-[#F3E8C8]">
+      <div className="bg-white rounded-[28px] p-5 space-y-4 border border-[#ECEAF4] shadow-[0_14px_34px_-16px_rgba(22,18,48,0.12)]">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="w-10 h-10 rounded-2xl bg-[#161616] text-white flex items-center justify-center font-bold text-xs shadow-xs">
+            <span className="w-11 h-11 rounded-[16px] bento-sky text-[#111118] flex items-center justify-center font-extrabold text-xs">
               {isPrescription ? 'Rx' : 'Lab'}
             </span>
             <div>

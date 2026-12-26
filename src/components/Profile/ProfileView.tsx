@@ -82,45 +82,41 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   };
 
   return (
-    <div className="space-y-4 pb-24 animate-fade-in font-sans">
+    <div className="space-y-4 pb-24 pt-1 font-sans">
       {/* Page Header */}
-      <div className="pt-1 px-1">
-        <div className="flex items-center gap-1.5">
-          <h2 className="text-xl font-bold tracking-tight text-[#1A1A18]">
-            {isHindi ? 'स्वास्थ्य प्रोफ़ाइल' : isBengali ? 'স্বাস্থ্য প্রোফাইল' : 'Health Profile'}
-          </h2>
-          <span className="text-xs">🌿</span>
-        </div>
-        <p className="text-xs text-[#78716C]">
+      <div className="px-0.5">
+        <h2 className="text-[22px] font-extrabold tracking-[-0.03em] text-[#111118]">
+          {isHindi ? 'स्वास्थ्य प्रोफ़ाइल' : isBengali ? 'স্বাস্থ্য প্রোফাইল' : 'Health profile'}
+        </h2>
+        <p className="text-[12px] text-[#7C7B8E]">
           {isHindi
             ? 'आपके अनुसार व्यक्तिगत स्वास्थ्य स्कोर और चेतावनियां'
             : isBengali
             ? 'আপনার শারীরিক চাহিদা অনুযায়ী ব্যক্তিগত পরামর্শ'
-            : 'Personalizes food analysis and safety warnings for your body'}
+            : 'Personalizes food analysis and safety warnings for you'}
         </p>
       </div>
 
-      {/* Google Account Card */}
-      <div className="liquid-glass-card rounded-[24px] p-5 space-y-3 shadow-xs border border-[#F3E8C8]">
+      {/* Signature Lavender Google Account Card */}
+      <div className="bento-lavender rounded-[28px] p-5 space-y-3.5 text-[#111118]">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#1A1A18]">
+            <ShieldCheck className="w-4 h-4 text-[#111118]" />
+            <h3 className="text-[12px] font-bold tracking-[-0.01em] text-[#111118]">
               {isHindi ? 'Google अकाउंट' : isBengali ? 'Google অ্যাকাউন্ট' : 'Google Account'}
             </h3>
           </div>
           {currentUser && (
-            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+            <span className="text-[11px] font-bold text-[#1D163A]/85">
               {isHindi ? 'कनेक्टेड' : isBengali ? 'সংযুক্ত' : 'Connected'}
             </span>
           )}
         </div>
 
         {currentUser ? (
-          <div className="flex items-center justify-between gap-3 pt-1">
+          <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-11 h-11 rounded-full overflow-hidden border border-emerald-200 bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-white/80 bg-[#111118] text-white font-bold text-sm flex items-center justify-center shrink-0">
                 {currentUser.avatar && !avatarError ? (
                   <img
                     src={currentUser.avatar}
@@ -134,8 +130,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 )}
               </div>
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-[#1A1A18] truncate">{currentUser.name}</p>
-                <p className="text-[11px] text-[#78716C] truncate">{currentUser.email}</p>
+                <p className="text-[14px] font-extrabold text-[#111118] truncate">{currentUser.name}</p>
+                <p className="text-[11.5px] text-[#1D163A]/75 truncate">{currentUser.email}</p>
               </div>
             </div>
 
@@ -144,7 +140,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 soundHaptics.playTap();
                 onLogout();
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl liquid-glass-capsule border border-rose-200/80 text-rose-700 hover:bg-rose-50 text-xs font-semibold shrink-0 active:scale-95 transition-transform cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white text-[#111118] hover:bg-rose-50 hover:text-rose-700 text-[11.5px] font-bold shrink-0 active:scale-95 transition-all cursor-pointer shadow-xs"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>{isHindi ? 'लॉग आउट' : isBengali ? 'সাইন আউট' : 'Sign Out'}</span>
@@ -152,21 +148,21 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           </div>
         ) : (
           <div className="space-y-3">
-            <p className="text-xs text-[#78716C] leading-relaxed">
+            <p className="text-[12px] text-[#1D163A]/85 leading-relaxed">
               {isHindi
                 ? 'अपने NutriDoc प्रोफ़ाइल को सुरक्षित रूप से लिंक करने के लिए Google से साइन इन करें।'
                 : isBengali
                 ? 'আপনার NutriDoc প্রোফাইল নিরাপদে যুক্ত করতে Google দিয়ে সাইন ইন করুন।'
-                : 'Sign in with Google to link your NutriDoc profile securely across visits.'}
+                : 'Sign in with Google to keep your NutriDoc profile linked securely.'}
             </p>
             <button
               onClick={() => {
                 soundHaptics.playTap();
                 onOpenGoogleAuth();
               }}
-              className="w-full h-11 rounded-2xl bg-[#1A1A18] hover:bg-[#2B2B27] text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-transform cursor-pointer"
+              className="w-full h-12 rounded-full bg-[#111118] hover:bg-[#1E1E29] text-white text-[12.5px] font-bold flex items-center justify-center gap-2.5 active:scale-[0.98] transition-transform cursor-pointer shadow-md"
             >
-              <span className="w-5 h-5 rounded-full bg-white flex items-center justify-center">
+              <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center">
                 <ProfileGoogleIcon />
               </span>
               <span>
@@ -181,16 +177,16 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         )}
       </div>
 
-      {/* Language Selection Card with Liquid Sliding Indicator */}
-      <div className="liquid-glass-card rounded-[24px] p-5 space-y-3 shadow-xs border border-[#F3E8C8]">
+      {/* Language Selection Card */}
+      <div className="bg-white rounded-[26px] p-5 space-y-3 border border-[#ECEAF4] shadow-[0_8px_24px_-14px_rgba(22,18,48,0.08)]">
         <div className="flex items-center gap-2">
-          <Globe className="w-4 h-4 text-amber-700" />
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#1A1A18]">
-            {isHindi ? 'पसंदीदा भाषा' : isBengali ? 'পছন্দের ভাষা' : 'App Language'}
+          <Globe className="w-4 h-4 text-[#5B44C4]" />
+          <h3 className="text-[12px] font-bold text-[#111118]">
+            {isHindi ? 'पसंदीदा भाषा' : isBengali ? 'পছন্দের ভাষা' : 'App language'}
           </h3>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 p-1 liquid-glass-capsule border border-amber-200/60 rounded-2xl relative shadow-xs">
+        <div className="grid grid-cols-3 gap-1.5 p-1 bg-[#F4F2FA] rounded-full border border-[#ECEAF4] relative">
           {[
             { id: 'en' as Language, label: 'English' },
             { id: 'hi' as Language, label: 'हिंदी' },
@@ -204,16 +200,16 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   soundHaptics.playTap();
                   onUpdateProfile({ ...profile, language: l.id });
                 }}
-                className="relative py-2.5 px-3 rounded-xl text-xs font-semibold transition-colors duration-200 text-center active:scale-95 cursor-pointer z-10"
+                className="relative py-2 px-3 rounded-full text-[12px] font-semibold transition-colors duration-200 text-center active:scale-95 cursor-pointer z-10"
               >
                 {isSelected && (
                   <motion.div
                     layoutId="activeProfileLangPill"
-                    className="absolute inset-0 bg-white rounded-xl shadow-xs border border-amber-200/50 -z-10"
+                    className="absolute inset-0 bg-[#111118] rounded-full -z-10 shadow-sm"
                     transition={{ type: 'spring', stiffness: 500, damping: 35 }}
                   />
                 )}
-                <span className={isSelected ? 'text-[#1A1A18]' : 'text-[#78716C]'}>
+                <span className={isSelected ? 'text-white' : 'text-[#5D5C6E]'}>
                   {l.label}
                 </span>
               </button>
@@ -222,12 +218,12 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </div>
       </div>
 
-      {/* Age Group Card with Liquid Sliding Pill */}
-      <div className="liquid-glass-card rounded-[24px] p-5 space-y-3 shadow-xs border border-[#F3E8C8]">
+      {/* Age Group Card */}
+      <div className="bg-white rounded-[26px] p-5 space-y-3 border border-[#ECEAF4] shadow-[0_8px_24px_-14px_rgba(22,18,48,0.08)]">
         <div className="flex items-center gap-2">
-          <User className="w-4 h-4 text-amber-700" />
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#1A1A18]">
-            {isHindi ? 'आयु वर्ग' : isBengali ? 'বয়স সীমা' : 'Age Range'}
+          <User className="w-4 h-4 text-[#D98212]" />
+          <h3 className="text-[12px] font-bold text-[#111118]">
+            {isHindi ? 'आयु वर्ग' : isBengali ? 'বয়স সীমা' : 'Age range'}
           </h3>
         </div>
 
@@ -241,10 +237,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   soundHaptics.playTap();
                   onUpdateProfile({ ...profile, ageRange: age });
                 }}
-                className={`relative py-1.5 px-3.5 rounded-full text-xs font-semibold transition-all duration-200 active:scale-95 cursor-pointer spring-bounce border ${
+                className={`py-2 px-3.5 rounded-full text-[12px] font-bold transition-all active:scale-95 cursor-pointer border tabular-nums ${
                   isSelected
-                    ? 'bg-[#1A1A18] text-white shadow-xs border-amber-400/30'
-                    : 'liquid-glass-capsule border-amber-200/50 text-[#1A1A18] hover:bg-white'
+                    ? 'bg-[#111118] text-white border-[#111118]'
+                    : 'bg-[#F6F5FA] border-[#ECEAF4] text-[#111118] hover:border-[#CFC9E8]'
                 }`}
               >
                 {age}
@@ -255,11 +251,11 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       </div>
 
       {/* Health Conditions Toggles */}
-      <div className="liquid-glass-card rounded-[24px] p-5 space-y-3 shadow-xs border border-[#F3E8C8]">
+      <div className="bg-white rounded-[26px] p-5 space-y-3 border border-[#ECEAF4] shadow-[0_8px_24px_-14px_rgba(22,18,48,0.08)]">
         <div className="flex items-center gap-2">
-          <HeartPulse className="w-4 h-4 text-emerald-600" />
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#1A1A18]">
-            {isHindi ? 'स्वास्थ्य स्थितियां' : isBengali ? 'শারীরিক অবস্থা' : 'Health Conditions'}
+          <HeartPulse className="w-4 h-4 text-[#3267A8]" />
+          <h3 className="text-[12px] font-bold text-[#111118]">
+            {isHindi ? 'स्वास्थ्य स्थितियां' : isBengali ? 'শারীরিক অবস্থা' : 'Health conditions'}
           </h3>
         </div>
 
@@ -291,19 +287,19 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               <button
                 key={cond.key}
                 onClick={() => toggleCondition(cond.key)}
-                className={`w-full text-left p-3.5 rounded-2xl border transition-all duration-300 flex items-center justify-between gap-3 active:scale-[0.985] cursor-pointer ${
+                className={`w-full text-left p-3.5 rounded-[20px] border transition-all flex items-center justify-between gap-3 active:scale-[0.985] cursor-pointer ${
                   active
-                    ? 'bg-emerald-50/80 border-emerald-300/80 shadow-xs'
-                    : 'liquid-glass-capsule border-amber-200/40 hover:border-amber-300/60'
+                    ? 'bg-[#EEF5FF] border-[#B3D4FC]'
+                    : 'bg-[#F8F7FC] border-[#ECEAF4] hover:border-[#D3CDE9]'
                 }`}
               >
                 <div className="space-y-0.5">
-                  <h4 className="text-xs font-semibold text-[#1A1A18]">{cond.title}</h4>
-                  <p className="text-[11px] text-[#78716C]">{cond.desc}</p>
+                  <h4 className="text-[12.5px] font-bold text-[#111118]">{cond.title}</h4>
+                  <p className="text-[11px] text-[#7C7B8E]">{cond.desc}</p>
                 </div>
                 <div
-                  className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 ${
-                    active ? 'bg-emerald-600 text-white shadow-[0_0_8px_rgba(16,185,129,0.7)]' : 'border-2 border-amber-300/60'
+                  className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-all ${
+                    active ? 'bg-[#111118] text-white' : 'border-2 border-[#D2CEE5] bg-white'
                   }`}
                 >
                   {active && <Check className="w-3.5 h-3.5 stroke-[3]" />}
@@ -315,15 +311,15 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       </div>
 
       {/* Allergies Card */}
-      <div className="liquid-glass-card rounded-[24px] p-5 space-y-3 shadow-xs border border-[#F3E8C8]">
+      <div className="bg-white rounded-[26px] p-5 space-y-3 border border-[#ECEAF4] shadow-[0_8px_24px_-14px_rgba(22,18,48,0.08)]">
         <div className="flex items-center gap-2">
-          <ShieldAlert className="w-4 h-4 text-rose-600" />
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#1A1A18]">
-            {isHindi ? 'एलर्जी सावधानियां' : isBengali ? 'অ্যালার্জি' : 'Food Allergies'}
+          <ShieldAlert className="w-4 h-4 text-[#C23B9B]" />
+          <h3 className="text-[12px] font-bold text-[#111118]">
+            {isHindi ? 'एलर्जी सावधानियां' : isBengali ? 'অ্যালার্জি' : 'Food allergies'}
           </h3>
         </div>
-        <p className="text-[11px] text-[#78716C]">
-          {isHindi ? 'पैकेट सामग्री में पाए जाने पर तत्काल चेतावनी दी जाएगी' : isBengali ? 'উপাদান তালিকায় থাকলে লাল সতর্কতা প্রদর্শন করা হবে' : 'Immediate red warning if detected in scanned ingredients'}
+        <p className="text-[11.5px] text-[#7C7B8E]">
+          {isHindi ? 'पैकेट सामग्री में पाए जाने पर तत्काल चेतावनी दी जाएगी' : isBengali ? 'উপাদান তালিকায় থাকলে লাল সতর্কতা প্রদর্শন করা হবে' : 'Immediate warning if detected in scanned ingredients'}
         </p>
 
         <div className="flex flex-wrap gap-2">
@@ -333,10 +329,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               <button
                 key={allergy}
                 onClick={() => toggleAllergy(allergy)}
-                className={`py-1.5 px-3.5 rounded-full text-xs font-semibold border transition-all duration-200 active:scale-95 cursor-pointer spring-bounce ${
+                className={`py-2 px-3.5 rounded-full text-[12px] font-bold border transition-all active:scale-95 cursor-pointer ${
                   isSelected
-                    ? 'bg-rose-50 text-rose-900 border-rose-300 shadow-xs'
-                    : 'liquid-glass-capsule border-amber-200/50 text-[#1A1A18] hover:bg-white'
+                    ? 'bg-[#FCE3F8] text-[#7D1D67] border-[#F4A6E8]'
+                    : 'bg-[#F6F5FA] border-[#ECEAF4] text-[#111118] hover:border-[#CFC9E8]'
                 }`}
               >
                 {allergy}
@@ -346,7 +342,6 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </div>
       </div>
 
-      {/* Made With ❤️ by Nirmalya ! with animated pumping heart */}
       <MadeByFooter className="pt-2 pb-4" />
     </div>
   );

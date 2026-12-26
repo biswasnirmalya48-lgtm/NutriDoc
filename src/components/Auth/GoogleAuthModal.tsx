@@ -104,7 +104,6 @@ export const GoogleAuthModal: React.FC<GoogleAuthModalProps> = ({
           aria-modal="true"
           aria-labelledby="google-auth-title"
         >
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -116,16 +115,15 @@ export const GoogleAuthModal: React.FC<GoogleAuthModalProps> = ({
                 onClose();
               }
             }}
-            className="absolute inset-0 bg-[#1A1A18]/40 backdrop-blur-xs"
+            className="absolute inset-0 bg-[#111118]/45 backdrop-blur-xs"
           />
 
-          {/* Modal Card */}
           <motion.div
             initial={{ opacity: 0, scale: 0.94, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 8 }}
             transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-            className="relative z-10 w-full max-w-sm liquid-glass-card rounded-[28px] p-6 border border-[#F3E8C8] shadow-2xl space-y-5"
+            className="relative z-10 w-full max-w-sm bg-white rounded-[32px] p-6 border border-[#ECEAF4] shadow-[0_28px_60px_-18px_rgba(17,17,24,0.3)] space-y-5"
           >
             <button
               onClick={() => {
@@ -134,18 +132,18 @@ export const GoogleAuthModal: React.FC<GoogleAuthModalProps> = ({
               }}
               disabled={loading}
               aria-label="Close"
-              className="absolute top-4 right-4 p-1.5 rounded-full liquid-glass-capsule border border-amber-200/60 text-[#78716C] hover:text-[#1A1A18] transition-transform active:scale-90 cursor-pointer disabled:opacity-50"
+              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#F6F5FA] hover:bg-[#ECEAF4] text-[#5D5C6E] hover:text-[#111118] flex items-center justify-center transition-transform active:scale-90 cursor-pointer disabled:opacity-50"
             >
               <X className="w-4 h-4" />
             </button>
 
-            <div className="flex flex-col items-center text-center space-y-2 pt-1">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-200 to-emerald-200 flex items-center justify-center shadow-sm border border-white">
-                <span className="text-2xl">🌱</span>
+            <div className="flex flex-col items-center text-center space-y-2.5 pt-2">
+              <div className="w-14 h-14 rounded-[20px] bento-lavender flex items-center justify-center">
+                <ShieldCheck className="w-7 h-7 text-[#111118]" />
               </div>
               <h3
                 id="google-auth-title"
-                className="text-lg font-bold tracking-tight text-[#1A1A18]"
+                className="text-[20px] font-extrabold tracking-[-0.03em] text-[#111118]"
               >
                 {isHindi
                   ? 'Google से साइन इन करें'
@@ -153,7 +151,7 @@ export const GoogleAuthModal: React.FC<GoogleAuthModalProps> = ({
                   ? 'Google দিয়ে সাইন ইন করুন'
                   : 'Sign in with Google'}
               </h3>
-              <p className="text-xs text-[#78716C] leading-relaxed max-w-[260px]">
+              <p className="text-[12px] text-[#7C7B8E] leading-relaxed max-w-[260px]">
                 {isHindi
                   ? 'अपना NutriDoc अकाउंट सुरक्षित रूप से कनेक्ट करें और व्यक्तिगत स्वास्थ्य अनुभव जारी रखें।'
                   : isBengali
@@ -163,7 +161,7 @@ export const GoogleAuthModal: React.FC<GoogleAuthModalProps> = ({
             </div>
 
             {error && (
-              <div className="flex items-start gap-2 p-3 rounded-2xl bg-rose-50/90 border border-rose-200 text-rose-800 text-[11px] leading-relaxed">
+              <div className="flex items-start gap-2 p-3.5 rounded-[20px] bg-rose-50 border border-rose-200 text-rose-800 text-[11px] leading-relaxed">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
                 <span>{error}</span>
               </div>
@@ -172,11 +170,11 @@ export const GoogleAuthModal: React.FC<GoogleAuthModalProps> = ({
             <button
               onClick={handleGoogleSignIn}
               disabled={loading}
-              className="w-full h-12 rounded-2xl bg-[#1A1A18] hover:bg-[#2B2B27] text-white font-semibold text-sm flex items-center justify-center gap-2.5 shadow-md transition-transform active:scale-[0.98] disabled:opacity-70 cursor-pointer"
+              className="w-full h-12 rounded-full bg-[#111118] hover:bg-[#1F1F2A] text-white font-bold text-[13.5px] flex items-center justify-center gap-2.5 shadow-md transition-transform active:scale-[0.98] disabled:opacity-70 cursor-pointer"
             >
               {loading ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin text-amber-300" />
+                  <Loader2 className="w-4 h-4 animate-spin text-[#B4A2F8]" />
                   <span>
                     {isHindi
                       ? 'साइन इन हो रहा है...'
@@ -201,18 +199,7 @@ export const GoogleAuthModal: React.FC<GoogleAuthModalProps> = ({
               )}
             </button>
 
-            <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#78716C]">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-              <span>
-                {isHindi
-                  ? 'आपका स्वास्थ्य डेटा निजी और सुरक्षित रहता है'
-                  : isBengali
-                  ? 'আপনার স্বাস্থ্য তথ্য সম্পূর্ণ নিরাপদ থাকে'
-                  : 'Private and protected with Google Sign-In'}
-              </span>
-            </div>
-
-            <MadeByFooter variant="pill" className="pt-1" />
+            <MadeByFooter variant="pill" className="pt-0.5" />
           </motion.div>
         </div>
       )}

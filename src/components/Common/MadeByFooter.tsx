@@ -16,7 +16,7 @@ export const MadeByFooter: React.FC<MadeByFooterProps> = ({
         <motion.div
           whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.96 }}
-          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-white/90 shadow-lg text-[11px] font-medium tracking-tight"
+          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#111118]/75 backdrop-blur-md border border-white/15 text-white/90 shadow-lg text-[11px] font-medium tracking-tight"
         >
           <span className="text-white/70">Made with</span>
           <span
@@ -38,7 +38,7 @@ export const MadeByFooter: React.FC<MadeByFooterProps> = ({
         <motion.div
           whileHover={{ scale: 1.04, y: -1 }}
           whileTap={{ scale: 0.96 }}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full liquid-glass-capsule border border-amber-200/70 text-[#78716C] shadow-2xs text-[11px] font-medium tracking-tight cursor-default transition-all duration-200"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F6F5FA] border border-[#E7E4F3] text-[#5D5C6E] text-[11px] font-medium tracking-tight cursor-default transition-all duration-200"
         >
           <span>Made with</span>
           <span
@@ -48,7 +48,7 @@ export const MadeByFooter: React.FC<MadeByFooterProps> = ({
           >
             ❤️
           </span>
-          <span className="font-semibold text-[#1A1A18]">by Nirmalya !</span>
+          <span className="font-semibold text-[#111118]">by Nirmalya !</span>
         </motion.div>
       </div>
     );
@@ -59,7 +59,7 @@ export const MadeByFooter: React.FC<MadeByFooterProps> = ({
       <motion.div
         whileHover={{ scale: 1.03, y: -1 }}
         whileTap={{ scale: 0.97 }}
-        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full liquid-glass-capsule border border-amber-200/60 shadow-2xs text-xs font-medium text-[#78716C] cursor-default transition-all duration-200"
+        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F6F5FA] border border-[#E7E4F3] text-xs font-medium text-[#5D5C6E] cursor-default transition-all duration-200"
       >
         <span>Made with</span>
         <span
@@ -69,7 +69,7 @@ export const MadeByFooter: React.FC<MadeByFooterProps> = ({
         >
           ❤️
         </span>
-        <span className="font-semibold text-[#1A1A18]">by Nirmalya !</span>
+        <span className="font-semibold text-[#111118]">by Nirmalya !</span>
       </motion.div>
     </footer>
   );

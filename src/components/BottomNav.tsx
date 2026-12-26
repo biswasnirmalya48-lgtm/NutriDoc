@@ -35,8 +35,11 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onChangeTab, la
   };
 
   return (
-    <nav className="fixed bottom-4 inset-x-4 max-w-xs mx-auto z-40 liquid-glass-nav rounded-full p-1.5 transition-all duration-300 shadow-[0_12px_32px_-4px_rgba(217,148,38,0.14)] border border-[#F3E8C8]">
-      <div className="flex items-center justify-around relative">
+    <nav
+      className="fixed bottom-4 inset-x-4 max-w-[330px] mx-auto z-40 bento-obsidian rounded-full p-1.5"
+      aria-label="Primary navigation"
+    >
+      <div className="flex items-center justify-between gap-1 relative">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -44,23 +47,33 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onChangeTab, la
             <button
               key={tab.id}
               onClick={() => handleTabClick(tab.id)}
-              className="relative flex items-center justify-center py-2 px-3.5 rounded-full transition-all duration-200 liquid-ripple group active:scale-95 z-10 cursor-pointer"
+              aria-label={tab.label}
+              aria-current={isActive ? 'page' : undefined}
+              className="relative flex-1 flex items-center justify-center h-12 rounded-full transition-colors duration-200 active:scale-95 z-10 cursor-pointer"
             >
               {isActive && (
                 <motion.div
-                  layoutId="activeBottomNavPill"
-                  className="absolute inset-0 bg-gradient-to-r from-[#292524] to-[#1C1917] rounded-full shadow-xs -z-10 border border-amber-500/20"
+                  layoutId="activeBottomNavBubble"
+                  className="absolute inset-0 bg-white rounded-full -z-10 shadow-[0_4px_12px_rgba(255,255,255,0.2)]"
                   style={{ willChange: 'transform', transform: 'translateZ(0)' }}
-                  transition={{ type: 'spring', stiffness: 550, damping: 36, mass: 0.6 }}
+                  transition={{ type: 'spring', stiffness: 520, damping: 36, mass: 0.65 }}
                 />
               )}
-              <span className={`flex items-center gap-1.5 transition-colors duration-200 ${
-                isActive ? 'text-amber-100 font-semibold' : 'text-[#78716C] group-hover:text-[#1A1A18]'
-              }`}>
-                <Icon className={`w-4 h-4 transition-transform duration-200 group-hover:scale-110 ${
-                  isActive ? 'stroke-[2.2] text-amber-300' : 'stroke-[1.8]'
-                }`} />
-                <span className="text-xs font-medium">{tab.label}</span>
+              <span
+                className={`flex items-center gap-1.5 transition-colors duration-200 ${
+                  isActive ? 'text-[#111118]' : 'text-white/75 hover:text-white'
+                }`}
+              >
+                <Icon
+                  className={`w-[20px] h-[20px] transition-transform duration-200 ${
+                    isActive ? 'stroke-[2.2]' : 'stroke-[1.75]'
+                  }`}
+                />
+                {isActive && (
+                  <span className="text-[12px] font-bold tracking-[-0.01em] whitespace-nowrap">
+                    {tab.label}
+                  </span>
+                )}
               </span>
             </button>
           );
